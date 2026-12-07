@@ -2,9 +2,47 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 
+const SITE_URL = "https://derma.luisv.dev";
+const DEFAULT_TITLE = "Triaje de piel · Auditoría de sesgo por tono";
+const DEFAULT_DESCRIPTION =
+  "Clasificador de lesiones de piel ConvNeXt-T en tu navegador (ONNX Runtime Web + Grad-CAM), con auditoría de equidad por tono Fitzpatrick. Tus fotos nunca salen del dispositivo.";
+
 export const metadata: Metadata = {
-  title: "Triaje de piel · Auditoría de sesgo",
-  description: "Clasificador de lesiones de piel que corre en tu navegador, con auditoría de equidad por tono de piel.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s · derma-triage",
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: "derma-triage",
+  authors: [{ name: "Luis Velasco", url: "https://luisv.dev" }, { name: "Jaime Contreras" }],
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    url: SITE_URL,
+    siteName: "derma-triage",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "derma-triage: clasificador ConvNeXt-T en el navegador con auditoría de recall por tono de piel Fitzpatrick",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

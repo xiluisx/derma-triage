@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { Analyzer } from "@/components/Analyzer";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Page() {
   return (
